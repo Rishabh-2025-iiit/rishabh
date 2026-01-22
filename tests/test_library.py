@@ -40,6 +40,16 @@ class TestLibrarySprint1(unittest.TestCase):
         lib.add_book("101", "ABC", "XYZ")
         with self.assertRaises(ValueError):
             lib.return_book("101")
+    def generate_report(self):
+        if not self.books:
+            return "No books available"
+
+        lines = ["Book ID | Title | Author | Status"]
+        for book_id, info in self.books.items():
+            line = f"{book_id} | {info['title']} | {info['author']} | {info['status']}"
+            lines.append(line)
+
+        return "\n".join(lines)
 if __name__ == '__main__':
     unittest.main()
 
